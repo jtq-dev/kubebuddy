@@ -1,0 +1,7 @@
+{
+  "name": "KubeBuddy",
+  "image": "mcr.microsoft.com/devcontainers/go:1.22",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y docker.io make openssl && curl -Lo /tmp/kind https://kind.sigs.k8s.io/dl/v0.23.0/kind-linux-amd64 && sudo install /tmp/kind /usr/local/bin/kind && curl -LO https://dl.k8s.io/release/v1.30.0/bin/linux/amd64/kubectl && sudo install kubectl /usr/local/bin/kubectl",
+  "forwardPorts": [],
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} }
+}

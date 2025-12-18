@@ -1,0 +1,22 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  name: ownerguard
+webhooks:
+  - name: ownerguard.kubebuddy.dev
+    rules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE","UPDATE"]
+        resources: ["deployments"]
+        scope: "*"
+    clientConfig:
+      service:
+        name: ownerguard
+        namespace: ownerguard
+        path: /validate-deployments-owner
+      caBundle: "" # patched by demo script
+    admissionReviewVersions: ["v1"]
+    sideEffects: None
+    timeoutSeconds: 2
+    failurePolicy: Fail

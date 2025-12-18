@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ownerguard
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ownerguard
+  namespace: ownerguard
+spec:
+  selector: { app: ownerguard }
+  ports:
+    - port: 443
+      targetPort: 9443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ownerguard
+  namespace: ownerguard
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: ownerguard }
+  template:
+    metadata:
+      labels: { app: ownerguard }
+    spec:
+      serviceAccountName: ownerguard
+      containers:
+        - name: ownerguard
+          image: ownerguard:local
+          args:
+            - "--cert-dir=/certs"
+            - "--label-key=owner"
+          ports:
+            - containerPort: 9443
+          volumeMounts:
+            - name: certs
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: certs
+          secret:
+            secretName: ownerguard-tls
